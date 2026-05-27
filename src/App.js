@@ -15,6 +15,7 @@ import Features from './pages/features';
 import Team from './pages/team';
 import Blog from './pages/blog';
 import Contact from './pages/contact';
+import { WalletProvider } from './context/walletContext';
 
 const router = createBrowserRouter([
   {
@@ -66,9 +67,11 @@ function App() {
   return (
     <div>
       {isBackendConnected ? (
-        <RouterProvider 
-          router={router} 
-        />
+        <WalletProvider>
+          <RouterProvider 
+            router={router} 
+          />
+        </WalletProvider>
       ) : (
         <div>Can't access to Backend API</div>
       )}
