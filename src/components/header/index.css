@@ -36,9 +36,18 @@
 	font-family: 'Raleway', sans-serif;
 }
 
+.wallet_success_text {
+	color: #bff8de;
+	font-size: 12px;
+	max-width: 240px;
+	text-align: right;
+	font-family: 'Raleway', sans-serif;
+}
+
 .wallet_button_group {
 	display: flex;
 	align-items: center;
+	flex-wrap: wrap;
 	gap: 10px;
 }
 

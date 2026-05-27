@@ -43,7 +43,12 @@ const router = createBrowserRouter([
     path: "/contact",
     element: <Contact />,
   },
-]);
+], {
+  future: {
+    v7_relativeSplatPath: true,
+    v7_startTransition: true,
+  },
+});
 
 function App() {
 
@@ -55,7 +60,6 @@ function App() {
         const response = await fetch('http://localhost:3003/ping');
         if (!response.ok) {
           setIsBackendConnected(false);
-          console.log('here')
         }
       } catch (error) {
         setIsBackendConnected(false);

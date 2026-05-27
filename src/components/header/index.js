@@ -29,6 +29,19 @@ function Header() {
         ? `${account.slice(0, 6)}...${account.slice(-4)}`
         : "";
 
+    const shortTransactionHash = transactionHash
+        ? `${transactionHash.slice(0, 10)}...${transactionHash.slice(-8)}`
+        : "";
+
+    const handleWalletEntry = () => {
+        if (!isWalletAvailable) {
+            window.open("https://metamask.io/download/", "_blank", "noopener,noreferrer");
+            return;
+        }
+
+        connectWallet();
+    };
+
     return (
         <div className="container">
             <nav className="navbar navbar-expand-lg navbar-light bg-light">
@@ -87,16 +100,23 @@ function Header() {
                             {walletError ? (
                                 <span className="wallet_error_text">{walletError}</span>
                             ) : null}
+                            {!walletError && shortTransactionHash ? (
+                                <span className="wallet_success_text">Last tx: {shortTransactionHash}</span>
+                            ) : null}
                         </div>
                         <div className="wallet_button_group">
                             {!account ? (
                                 <button
                                     type="button"
                                     className="wallet_action_button wallet_action_button_primary"
-                                    onClick={connectWallet}
+                                    onClick={handleWalletEntry}
                                     disabled={isConnecting}
                                 >
-                                    {isConnecting ? "Connecting..." : "Connect Wallet"}
+                                    {isConnecting
+                                        ? "Connecting..."
+                                        : isWalletAvailable
+                                            ? "Connect Wallet"
+                                            : "Get MetaMask"}
                                 </button>
                             ) : (
                                 <>

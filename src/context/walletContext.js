@@ -15,6 +15,14 @@ const buildWalletUnavailableError = () => (
   'No Ethereum wallet was detected. Install MetaMask to connect your account.'
 );
 
+const getReadableWalletError = (error, fallbackMessage) => {
+  if (error?.code === 4001) {
+    return 'The wallet request was rejected by the user.';
+  }
+
+  return error?.message || fallbackMessage;
+};
+
 export function WalletProvider({ children }) {
   const [account, setAccount] = useState('');
   const [balance, setBalance] = useState('0');
@@ -82,7 +90,7 @@ export function WalletProvider({ children }) {
       const accounts = await provider.request({ method: 'eth_requestAccounts' });
       await loadAccountData(accounts?.[0] ?? '');
     } catch (error) {
-      setWalletError(error.message || 'Wallet connection was rejected.');
+      setWalletError(getReadableWalletError(error, 'Wallet connection was rejected.'));
     } finally {
       setIsConnecting(false);
     }
@@ -112,7 +120,7 @@ export function WalletProvider({ children }) {
 
       return receipt;
     } catch (error) {
-      setWalletError(error.message || 'Unable to send ETH.');
+      setWalletError(getReadableWalletError(error, 'Unable to send ETH.'));
       throw error;
     } finally {
       setIsSending(false);
@@ -133,7 +141,7 @@ export function WalletProvider({ children }) {
         const existingAccounts = await provider.request({ method: 'eth_accounts' });
         await loadAccountData(existingAccounts?.[0] ?? '');
       } catch (error) {
-        setWalletError(error.message || 'Unable to read wallet state.');
+        setWalletError(getReadableWalletError(error, 'Unable to read wallet state.'));
       }
     };
 
@@ -143,7 +151,7 @@ export function WalletProvider({ children }) {
         setTransactionHash('');
         await loadAccountData(accounts?.[0] ?? '');
       } catch (error) {
-        setWalletError(error.message || 'Unable to update wallet account.');
+        setWalletError(getReadableWalletError(error, 'Unable to update wallet account.'));
       }
     };
 
@@ -152,7 +160,7 @@ export function WalletProvider({ children }) {
         setWalletError('');
         await refreshBalance();
       } catch (error) {
-        setWalletError(error.message || 'Unable to update wallet network.');
+        setWalletError(getReadableWalletError(error, 'Unable to update wallet network.'));
       }
     };
 
