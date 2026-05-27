@@ -5,13 +5,16 @@ import "./index.css";
 
 import AppLogo from "../../assets/images/logo.png";
 import { useWallet } from "../../context/walletContext";
+import ReceiveEthModal from "./ReceiveEthModal";
 import SendEthModal from "./SendEthModal";
 
 function Header() {
+    const [isReceiveModalOpen, setIsReceiveModalOpen] = useState(false);
     const [isSendModalOpen, setIsSendModalOpen] = useState(false);
     const {
         account,
         balance,
+        chainId,
         connectWallet,
         isConnecting,
         isSending,
@@ -106,6 +109,13 @@ function Header() {
                                     </button>
                                     <button
                                         type="button"
+                                        className="wallet_action_button"
+                                        onClick={() => setIsReceiveModalOpen(true)}
+                                    >
+                                        Receive
+                                    </button>
+                                    <button
+                                        type="button"
                                         className="wallet_action_button wallet_action_button_secondary"
                                         onClick={refreshBalance}
                                     >
@@ -123,6 +133,13 @@ function Header() {
                 onClose={() => setIsSendModalOpen(false)}
                 onSend={sendEth}
                 transactionHash={transactionHash}
+            />
+            <ReceiveEthModal
+                account={account}
+                balance={balance}
+                chainId={chainId}
+                isOpen={isReceiveModalOpen}
+                onClose={() => setIsReceiveModalOpen(false)}
             />
          </div>
     );
