@@ -12,6 +12,12 @@
 	gap: 4px;
 }
 
+.wallet_identity_row {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
 .wallet_account_badge {
 	background: #02a763;
 	color: #ffffff;
@@ -56,10 +62,11 @@
 	border-radius: 5px;
 	background: #faf9f9;
 	color: #010101;
-	padding: 12px 18px;
+	padding: 12px 24px;
 	font-size: 16px;
 	font-family: 'Raleway', sans-serif;
 	text-transform: uppercase;
+	white-space: nowrap;
 	transition: all 0.3s ease;
 }
 
@@ -153,6 +160,10 @@
 
 	.wallet_status_block {
 		align-items: flex-start;
+	}
+
+	.wallet_identity_row {
+		flex-wrap: wrap;
 	}
 
 	.wallet_error_text {

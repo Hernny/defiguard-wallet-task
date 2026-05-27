@@ -84,26 +84,24 @@ function Header() {
                         </li>
                     </ul>
                     <div className="wallet_header_actions">
-                        <div className="wallet_status_block">
-                            {account ? (
-                                <>
-                                    <span className="wallet_account_badge">{shortAccount}</span>
-                                    <span className="wallet_balance_text">
-                                        {Number(balance || 0).toFixed(4)} ETH
-                                    </span>
-                                </>
-                            ) : (
-                                <span className="wallet_balance_text">
-                                    {isWalletAvailable ? "Browser wallet ready" : "MetaMask not detected"}
-                                </span>
-                            )}
-                            {walletError ? (
-                                <span className="wallet_error_text">{walletError}</span>
-                            ) : null}
-                            {!walletError && shortTransactionHash ? (
-                                <span className="wallet_success_text">Last tx: {shortTransactionHash}</span>
-                            ) : null}
-                        </div>
+                        {account || walletError || shortTransactionHash ? (
+                            <div className="wallet_status_block">
+                                {account ? (
+                                    <div className="wallet_identity_row">
+                                        <span className="wallet_account_badge">{shortAccount}</span>
+                                        <span className="wallet_balance_text">
+                                            {Number(balance || 0).toFixed(4)} ETH
+                                        </span>
+                                    </div>
+                                ) : null}
+                                {walletError ? (
+                                    <span className="wallet_error_text">{walletError}</span>
+                                ) : null}
+                                {!walletError && shortTransactionHash ? (
+                                    <span className="wallet_success_text">Last tx: {shortTransactionHash}</span>
+                                ) : null}
+                            </div>
+                        ) : null}
                         <div className="wallet_button_group">
                             {!account ? (
                                 <button
