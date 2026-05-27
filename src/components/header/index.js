@@ -1,18 +1,24 @@
 import React from "react";
+import { useState } from "react";
 
 import "./index.css";
 
 import AppLogo from "../../assets/images/logo.png";
 import { useWallet } from "../../context/walletContext";
+import SendEthModal from "./SendEthModal";
 
 function Header() {
+    const [isSendModalOpen, setIsSendModalOpen] = useState(false);
     const {
         account,
         balance,
         connectWallet,
         isConnecting,
+        isSending,
         isWalletAvailable,
         refreshBalance,
+        sendEth,
+        transactionHash,
         walletError,
     } = useWallet();
 
@@ -90,18 +96,34 @@ function Header() {
                                     {isConnecting ? "Connecting..." : "Connect Wallet"}
                                 </button>
                             ) : (
-                                <button
-                                    type="button"
-                                    className="wallet_action_button"
-                                    onClick={refreshBalance}
-                                >
-                                    Refresh
-                                </button>
+                                <>
+                                    <button
+                                        type="button"
+                                        className="wallet_action_button"
+                                        onClick={() => setIsSendModalOpen(true)}
+                                    >
+                                        Send
+                                    </button>
+                                    <button
+                                        type="button"
+                                        className="wallet_action_button wallet_action_button_secondary"
+                                        onClick={refreshBalance}
+                                    >
+                                        Refresh
+                                    </button>
+                                </>
                             )}
                         </div>
                     </div>
                </div>
             </nav>
+            <SendEthModal
+                isOpen={isSendModalOpen}
+                isSending={isSending}
+                onClose={() => setIsSendModalOpen(false)}
+                onSend={sendEth}
+                transactionHash={transactionHash}
+            />
          </div>
     );
 }

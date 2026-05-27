@@ -39,6 +39,7 @@
 .wallet_button_group {
 	display: flex;
 	align-items: center;
+	gap: 10px;
 }
 
 .wallet_action_button {
@@ -57,6 +58,45 @@
 .wallet_action_button_primary {
 	background: #02a763;
 	color: #faf9f9;
+}
+
+.wallet_action_button_secondary {
+	background: rgba(255, 255, 255, 0.12);
+	color: #faf9f9;
+}
+
+.wallet_modal_form {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+.wallet_modal_helper,
+.wallet_modal_error,
+.wallet_modal_success {
+	margin: 0;
+	font-family: 'Raleway', sans-serif;
+}
+
+.wallet_modal_helper {
+	color: #5f5f5f;
+	font-size: 14px;
+}
+
+.wallet_modal_error {
+	color: #ba1f1f;
+	font-size: 14px;
+}
+
+.wallet_modal_success {
+	color: #02a763;
+	font-size: 14px;
+}
+
+.wallet_modal_actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 12px;
 }
 
 .wallet_action_button:disabled {
