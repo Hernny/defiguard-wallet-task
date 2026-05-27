@@ -19,7 +19,6 @@ function Header() {
         isConnecting,
         isSending,
         isWalletAvailable,
-        refreshBalance,
         sendEth,
         transactionHash,
         walletError,
@@ -120,24 +119,17 @@ function Header() {
                                 <>
                                     <button
                                         type="button"
-                                        className="wallet_action_button"
+                                        className="wallet_action_button wallet_action_button_compact"
                                         onClick={() => setIsSendModalOpen(true)}
                                     >
                                         Send
                                     </button>
                                     <button
                                         type="button"
-                                        className="wallet_action_button"
+                                        className="wallet_action_button wallet_action_button_compact"
                                         onClick={() => setIsReceiveModalOpen(true)}
                                     >
                                         Receive
-                                    </button>
-                                    <button
-                                        type="button"
-                                        className="wallet_action_button wallet_action_button_secondary"
-                                        onClick={refreshBalance}
-                                    >
-                                        Refresh
                                     </button>
                                 </>
                             )}
