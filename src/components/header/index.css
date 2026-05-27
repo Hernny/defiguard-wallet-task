@@ -1,0 +1,82 @@
+.wallet_header_actions {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	margin-left: 24px;
+}
+
+.wallet_status_block {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	gap: 4px;
+}
+
+.wallet_account_badge {
+	background: #02a763;
+	color: #ffffff;
+	border-radius: 999px;
+	padding: 6px 12px;
+	font-size: 14px;
+	font-weight: 600;
+	font-family: 'Raleway', sans-serif;
+}
+
+.wallet_balance_text {
+	color: #fefefd;
+	font-size: 14px;
+	font-family: 'Raleway', sans-serif;
+}
+
+.wallet_error_text {
+	color: #ffd7d7;
+	font-size: 12px;
+	max-width: 240px;
+	text-align: right;
+	font-family: 'Raleway', sans-serif;
+}
+
+.wallet_button_group {
+	display: flex;
+	align-items: center;
+}
+
+.wallet_action_button {
+	border: 0;
+	border-radius: 5px;
+	background: #faf9f9;
+	color: #010101;
+	padding: 12px 18px;
+	font-size: 16px;
+	font-family: 'Raleway', sans-serif;
+	text-transform: uppercase;
+	transition: all 0.3s ease;
+}
+
+.wallet_action_button:hover:not(:disabled),
+.wallet_action_button_primary {
+	background: #02a763;
+	color: #faf9f9;
+}
+
+.wallet_action_button:disabled {
+	opacity: 0.65;
+	cursor: not-allowed;
+}
+
+@media (max-width: 991px) {
+	.wallet_header_actions {
+		align-items: flex-start;
+		flex-direction: column;
+		margin-left: 0;
+		margin-top: 16px;
+	}
+
+	.wallet_status_block {
+		align-items: flex-start;
+	}
+
+	.wallet_error_text {
+		text-align: left;
+	}
+}

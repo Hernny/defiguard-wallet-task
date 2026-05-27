@@ -1,15 +1,30 @@
-import React, { useEffect, useState, useRef } from "react";
+import React from "react";
 
 import "./index.css";
 
-import AppLogo from "../../assets/images/logo.png"
+import AppLogo from "../../assets/images/logo.png";
+import { useWallet } from "../../context/walletContext";
 
 function Header() {
+    const {
+        account,
+        balance,
+        connectWallet,
+        isConnecting,
+        isWalletAvailable,
+        refreshBalance,
+        walletError,
+    } = useWallet();
+
+    const shortAccount = account
+        ? `${account.slice(0, 6)}...${account.slice(-4)}`
+        : "";
+
     return (
         <div className="container">
             <nav className="navbar navbar-expand-lg navbar-light bg-light">
                 <a className="navbar-brand" href="/">
-                    <img src={AppLogo} />
+                    <img src={AppLogo} alt="DefiGuard logo" />
                 </a>
                 <button 
                     className="navbar-toggler" 
@@ -46,13 +61,45 @@ function Header() {
                             <a className="nav-link" href="contact">Contact</a>
                         </li>
                     </ul>
-                    <form className="form-inline my-2 my-lg-0">
-                        <div className="search_bt">
-                            <a href="#">
-                                <i className="fa fa-search" aria-hidden="true"></i>
-                            </a>
+                    <div className="wallet_header_actions">
+                        <div className="wallet_status_block">
+                            {account ? (
+                                <>
+                                    <span className="wallet_account_badge">{shortAccount}</span>
+                                    <span className="wallet_balance_text">
+                                        {Number(balance || 0).toFixed(4)} ETH
+                                    </span>
+                                </>
+                            ) : (
+                                <span className="wallet_balance_text">
+                                    {isWalletAvailable ? "Browser wallet ready" : "MetaMask not detected"}
+                                </span>
+                            )}
+                            {walletError ? (
+                                <span className="wallet_error_text">{walletError}</span>
+                            ) : null}
                         </div>
-                    </form>
+                        <div className="wallet_button_group">
+                            {!account ? (
+                                <button
+                                    type="button"
+                                    className="wallet_action_button wallet_action_button_primary"
+                                    onClick={connectWallet}
+                                    disabled={isConnecting}
+                                >
+                                    {isConnecting ? "Connecting..." : "Connect Wallet"}
+                                </button>
+                            ) : (
+                                <button
+                                    type="button"
+                                    className="wallet_action_button"
+                                    onClick={refreshBalance}
+                                >
+                                    Refresh
+                                </button>
+                            )}
+                        </div>
+                    </div>
                </div>
             </nav>
          </div>
